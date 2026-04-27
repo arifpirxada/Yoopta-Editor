@@ -18,6 +18,7 @@ export type CalloutTheme = 'default' | 'success' | 'warning' | 'error' | 'info';
 
 type CalloutElementProps = {
   theme: CalloutTheme;
+  hideIcon?: boolean;
 };
 
 export const CalloutElementOptions = () => {
@@ -52,6 +53,15 @@ export const CalloutElementOptions = () => {
             </span>
           )}
         />
+        <ElementOptions.Separator className="my-2" />
+        <ElementOptions.Group>
+          <ElementOptions.Toggle
+            label="Hide icon"
+            checked={!!element.props?.hideIcon}
+            onCheckedChange={(checked) => updateProps({ hideIcon: checked })}
+            className="flex items-center justify-between px-2"
+          />
+        </ElementOptions.Group>
       </ElementOptions.Group>
     </ElementOptions.Content>
   );
